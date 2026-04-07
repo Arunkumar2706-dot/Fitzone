@@ -150,7 +150,7 @@ const Analytics = () => {
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={analytics.caloriesHist}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(220 15% 90%)" />
-                <XAxis dataKey="range" tick={{ fontSize: 10, angle: -30 }} />
+                <XAxis dataKey="range" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip contentStyle={CustomTooltipStyle} />
                 <Bar dataKey="count" name="Members" fill={COLORS[1]} radius={[4, 4, 0, 0]} />
