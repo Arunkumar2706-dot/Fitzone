@@ -5,6 +5,8 @@ import { loadGymData, getAgeGroup, type GymMember } from "@/lib/gymData";
 import DashboardHeader from "@/components/DashboardHeader";
 import { AlertTriangle, CheckCircle, Download } from "lucide-react";
 
+const COLORS = ["hsl(15,90%,55%)", "hsl(210,80%,55%)", "hsl(145,65%,42%)", "hsl(38,92%,50%)"];
+
 const Reports = () => {
   const navigate = useNavigate();
   const [data, setData] = useState<GymMember[]>([]);
