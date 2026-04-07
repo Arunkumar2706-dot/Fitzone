@@ -219,5 +219,3 @@ const Reports = () => {
 };
 
 export default Reports;
-
-const COLORS = ["hsl(15,90%,55%)", "hsl(210,80%,55%)", "hsl(145,65%,42%)", "hsl(38,92%,50%)"];
