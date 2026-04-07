@@ -1,26 +1,80 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone BI - Professional Entrance</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body style="background: #000; overflow: hidden;">
+  <div class="login-wrapper">
+    <!-- Brand Side (Left Hero) -->
+    <div class="login-brand-side fade-in" style="background-image: url('assets/hero.png');">
+      <div class="login-brand-content">
+        <h1 class="font-display text-8xl text-white mb-6 leading-none" style="letter-spacing: -0.05em;">NETWORK<br><span class="text-primary">INTELLIGENCE</span></h1>
+        <p class="text-xl text-white opacity-70 max-w-lg leading-relaxed mb-12">Secure portal for the FitZone Global executive data engine. Monitor real-time performance, retention indices, and strategic growth modeling across all 500+ members.</p>
+        
+        <div class="flex gap-16 border-t border-white/20 pt-10">
+          <div>
+            <p class="text-4xl font-display font-bold text-white">500+</p>
+            <p class="text-[10px] tracking-widest uppercase opacity-50 font-bold">Global Records</p>
+          </div>
+          <div>
+            <p class="text-4xl font-display font-bold text-primary">82%</p>
+            <p class="text-[10px] tracking-widest uppercase opacity-50 font-bold">Renewal Index</p>
+          </div>
+          <div>
+            <p class="text-4xl font-display font-bold text-white">2.4s</p>
+            <p class="text-[10px] tracking-widest uppercase opacity-40 font-bold">Data Latency</p>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-12 left-12 z-20 opacity-30">
+        <p class="text-[9px] tracking-[0.5em] text-white uppercase font-bold">FITZONE BI EXECUTIVE SUITE &copy; 2024</p>
+      </div>
+    </div>
 
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <!-- Login Side (Right Form) -->
+    <div class="login-form-side">
+      <div class="login-container">
+        <div class="glass-login fade-in">
+          <div class="text-center mb-12">
+             <div style="background: hsla(199, 89%, 48%, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2.5rem; border: 1px solid hsla(199, 89%, 48%, 0.2);">
+                <img src="assets/logo.png" style="width: 50px; height: 50px; border-radius: 50%;" alt="Logo">
+             </div>
+             <h2 class="font-display text-4xl text-foreground mb-1" style="letter-spacing: -0.02em;">Executive Secure Login</h2>
+             <p class="text-[10px] tracking-[0.3em] text-muted-foreground uppercase font-bold opacity-60">ADMINISTRATIVE HANDSHAKE REQUIRED</p>
+          </div>
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
+          <div id="errorMsg" class="hidden" style="color: var(--danger); margin-bottom: 2rem; font-size: 0.85rem; font-weight: 700; padding: 1.25rem; background: hsla(0, 84%, 60%, 0.05); border-left: 4px solid var(--danger); border-radius: 4px;">
+            SECURE REJECTION: UNKNOWN PARAMETERS.
+          </div>
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+          <form id="loginForm">
+            <div class="mb-6">
+              <label class="filter-label">Executive Identity</label>
+              <input type="email" id="email" class="form-input" placeholder="admin@fitzone.com" value="admin@fitzone.com" required>
+            </div>
+            <div class="mb-10">
+              <label class="filter-label">Security Signature Key</label>
+              <input type="password" id="password" class="form-input" placeholder="••••••••" value="fitzone123" required>
+            </div>
+            <button type="submit" id="submitBtn" class="btn btn-primary py-5 text-xs font-bold tracking-[0.2em] uppercase w-full">
+              <span id="btnText">INITIALIZE GLOBAL SESSION</span>
+            </button>
+          </form>
+
+          <p class="text-center mt-12 text-[10px] text-muted-foreground uppercase tracking-widest font-medium opacity-40">
+            ENCRYPTED SESSION ID: 48F2-A9L0-XP31-MDR
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note: DataEngine fallback is already in assets/js/data-engine.js -->
+  <script src="assets/js/data-store.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
 </html>

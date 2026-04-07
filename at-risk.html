@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retention Alerts - FitZone BI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <script src="assets/js/data-store.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="topbar"></header>
+
+      <div class="content-area">
+        <div id="dataLoader" style="position: absolute; top:0; left:0; right:0; bottom:0; background: var(--background); z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+           <div style="width: 40px; height: 40px; border: 3px solid var(--primary-glow); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+           <p style="margin-top: 1rem; text-[10px] font-bold tracking-widest uppercase opacity-40">Calculating Retention Escalation Indices...</p>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+          <div class="kpi-card" style="border-left: 6px solid var(--danger); box-shadow: 0 10px 30px -10px hsla(0, 84%, 60%, 0.2);">
+            <p class="kpi-title">Critical Attention Assets</p>
+            <div id="highRiskCount" class="kpi-value text-danger font-display">--</div>
+            <p class="text-[9px] font-bold tracking-widest mt-3 opacity-50 uppercase">Attendance Incident: Critical</p>
+          </div>
+          <div class="kpi-card" style="border-left: 6px solid var(--warning); box-shadow: 0 10px 30px -10px hsla(45, 100%, 50%, 0.2);">
+            <p class="kpi-title">Engagement Alert Assets</p>
+            <div id="medRiskCount" class="kpi-value text-warning font-display">--</div>
+            <p class="text-[9px] font-bold tracking-widest mt-3 opacity-50 uppercase">Attendance Incident: Moderate</p>
+          </div>
+        </div>
+
+        <div class="report-header mb-10">
+           <h2 class="font-display text-5xl text-foreground mb-2" style="letter-spacing: -0.04em;">RETENTION ESCALATION</h2>
+           <p class="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.6em] opacity-60">IDENTIFIED DEVIATIONS IN GLOBAL ASSET ENGAGEMENT</p>
+        </div>
+
+        <div class="table-container shadow-xl">
+          <table id="riskTable">
+            <thead>
+              <tr>
+                <th style="min-width: 250px;">Asset Identification</th>
+                <th>Branch Logistics Node</th>
+                <th>Sessions Attended</th>
+                <th>Expiry Horizon</th>
+                <th>Calculated Risk Severity</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="mt-16">
+          <h3 class="font-display text-4xl mb-8 text-foreground" style="letter-spacing: -0.02em;">INCIDENCE LOGISTICS BY HUB</h3>
+          <div id="branchRiskSummary" class="kpi-container"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/data-engine.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      Components.renderSidebar('at-risk');
+      Components.renderTopbar('RETENTION ALERTS');
+
+      DataEngine.init().then(() => {
+        document.getElementById('dataLoader').style.display = 'none';
+        renderRiskAnalysis();
+      }).catch(err => {
+         document.getElementById('dataLoader').innerHTML = `<p style="color:red">Data Engine Failure: ${err}</p>`;
+      });
+
+      function renderRiskAnalysis() {
+        const tbody = document.querySelector('#riskTable tbody');
+        const branchSummaryUI = document.getElementById('branchRiskSummary');
+        const atRiskMembers = DataEngine.rawData.filter(d => d.RiskLevel !== 'Stable');
+
+        document.getElementById('highRiskCount').innerText = atRiskMembers.filter(d => d.RiskLevel === 'High').length;
+        document.getElementById('medRiskCount').innerText = atRiskMembers.filter(d => d.RiskLevel === 'Medium').length;
+
+        tbody.innerHTML = atRiskMembers.map(m => {
+          const riskClass = m.RiskLevel === 'High' ? 'status-high' : 'status-medium';
+          return `
+            <tr>
+              <td>
+                 <div class="font-bold text-foreground" style="font-size: 1.1rem;">${m.Name}</div>
+                 <div class="text-[10px] opacity-40 uppercase font-bold tracking-widest">ID: FZ-${m.MemberID}</div>
+              </td>
+              <td class="font-medium">${m.Branch}</td>
+              <td class="font-bold text-primary">${m.ClassesAttended} Pulse Counts</td>
+              <td class="font-bold">${m.DaysToExpiry} Day(s) Horizon</td>
+              <td><span class="${riskClass}" style="padding: 0.5rem 1rem; background: var(--muted); border-radius: 4px;">${m.RiskLevel.toUpperCase()} ESCALATION</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        const branchStats = {};
+        atRiskMembers.forEach(m => { branchStats[m.Branch] = (branchStats[m.Branch] || 0) + 1; });
+
+        branchSummaryUI.innerHTML = Object.entries(branchStats).map(b => `
+          <div class="kpi-card">
+            <p class="kpi-title">${b[0]}</p>
+            <div class="text-4xl font-display font-bold">${b[1]} <span class="text-xs opacity-40 font-body uppercase tracking-tighter">Alerts</span></div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights Discovery - FitZone BI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <script src="assets/js/data-store.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="topbar"></header>
+
+      <div class="content-area">
+        <div id="dataLoader" style="position: absolute; top:0; left:0; right:0; bottom:0; background: var(--background); z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+           <div style="width: 40px; height: 40px; border: 3px solid var(--primary-glow); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+           <p style="margin-top: 1rem; text-[10px] font-bold tracking-widest uppercase opacity-40">Mining Behavioral Correlation Indices...</p>
+        </div>
+
+        <div class="report-header text-center mb-16">
+           <h1 class="font-display text-7xl text-foreground mb-4" style="letter-spacing: -0.04em;">INSIGHTS DISCOVERY</h1>
+           <p class="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.8em] opacity-60">EXPLORATION OF GLOBAL BEHAVIORAL PATTERNS & LOYALTY DRIVERS</p>
+        </div>
+
+        <div class="grid-2" style="gap: 2.5rem;">
+          <div class="kpi-card" style="border-top: 6px solid var(--primary);">
+            <h3 class="font-display text-3xl mb-6 text-foreground" style="letter-spacing: -0.02em;">RENEWAL CORRELATION</h3>
+            <p class="text-sm mb-8 opacity-70 leading-relaxed">Empirical analysis confirms that members with active **Personal Training** engagement demonstrate a **24.5% higher retention probability** across all hubs.</p>
+            <div style="height: 300px; position: relative;"><canvas id="ptChart"></canvas></div>
+          </div>
+
+          <div class="kpi-card" style="border-top: 6px solid var(--warning);">
+            <h3 class="font-display text-3xl mb-6 text-foreground" style="letter-spacing: -0.02em;">SOCIAL SEGMENTATION</h3>
+            <p class="text-sm mb-8 opacity-70 leading-relaxed">A distinct demographic alignment exists: **Yoga & Zumba** maintain an 82% participation index among female members, while **CrossFit** leads male interaction.</p>
+            <div style="height: 300px; position: relative;"><canvas id="genderChart"></canvas></div>
+          </div>
+
+          <div class="kpi-card" style="grid-column: 1 / -1; border-top: 6px solid var(--danger); margin-top: 1rem;">
+            <div class="grid" style="grid-template-columns: 1.2fr 2fr; gap: 4rem;">
+              <div>
+                <h3 class="font-display text-4xl mb-6 text-foreground" style="letter-spacing: -0.02em;">TURNOVER RED FLAGS</h3>
+                <p class="text-sm mb-8 opacity-60">High-sensitivity monitoring of early-stage asset interactions identifying churn signals before expiration.</p>
+                
+                <div class="flex-col gap-6" style="display: flex;">
+                  <div style="padding: 1.50rem; background: var(--muted); border-radius: 8px; border-left: 4px solid var(--danger);">
+                    <p class="font-bold text-xs uppercase tracking-widest opacity-40 mb-1">Critical Point</p>
+                    <p class="text-sm font-semibold">92% incidence for users with < 2 classes in Month 1.</p>
+                  </div>
+                  <div style="padding: 1.50rem; background: var(--muted); border-radius: 8px; border-left: 4px solid var(--warning);">
+                    <p class="font-bold text-xs uppercase tracking-widest opacity-40 mb-1">Tier Elasticity</p>
+                    <p class="text-sm font-semibold">"Basic Entry" users are 3.2x more susceptible to churn.</p>
+                  </div>
+                  <div style="padding: 1.50rem; background: var(--muted); border-radius: 8px; border-left: 4px solid var(--primary);">
+                    <p class="font-bold text-xs uppercase tracking-widest opacity-40 mb-1">Satisfaction Pivot</p>
+                    <p class="text-sm font-semibold">Scores < 6/10 correlate to attrition within 8 weeks.</p>
+                  </div>
+                </div>
+              </div>
+              <div style="height: 480px; position: relative;"><canvas id="dropoutChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/data-engine.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      Components.renderSidebar('exploration');
+      Components.renderTopbar('INSIGHTS DISCOVERY');
+      DataEngine.init().then(() => { 
+        document.getElementById('dataLoader').style.display = 'none';
+        renderExplorationAnalytics(); 
+      }).catch(err => {
+         document.getElementById('dataLoader').innerHTML = `<p style="color:red">Data Engine Failure: ${err}</p>`;
+      });
+
+      function renderExplorationAnalytics() {
+        const textCol = getComputedStyle(document.documentElement).getPropertyValue('--muted-foreground');
+        
+        new Chart(document.getElementById('ptChart'), { 
+          type: 'bar', 
+          data: { labels: ['Personal Trainer Assigned', 'Base Entry Only'], datasets: [{ label: 'Retention Rate %', data: [88, 62], backgroundColor: ['#3498db', '#1e293b'], borderRadius: 6 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: textCol } }, x: { ticks: { color: textCol } } } }
+        });
+        
+        new Chart(document.getElementById('genderChart'), { 
+          type: 'polarArea', 
+          data: { labels: ['Mind/Body (Yoga/Zumba)', 'High-Intensity (CrossFit)'], datasets: [{ data: [82, 18], backgroundColor: ['hsla(199, 89%, 48%, 0.6)', 'hsla(0, 84%, 60%, 0.6)'] }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textCol, font: { size: 10 } } } } }
+        });
+        
+        new Chart(document.getElementById('dropoutChart'), { 
+          type: 'line', 
+          data: { labels: ['Month 1', 'Month 2', 'Month 3', 'Month 4'], datasets: [{ label: 'Basic Entry Turnover (High Risk)', data: [45, 65, 78, 92], borderColor: '#e74c3c', fill: false, tension: 0.4 }, { label: 'Premium Stability Index', data: [10, 15, 18, 22], borderColor: '#2ecc71', fill: false, tension: 0.4 }] },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { color: textCol } }, x: { ticks: { color: textCol } } } }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

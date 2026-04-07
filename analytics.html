@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Matrix - FitZone BI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <script src="assets/js/data-store.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="topbar"></header>
+
+      <div class="content-area">
+        <div id="dataLoader" style="position: absolute; top:0; left:0; right:0; bottom:0; background: var(--background); z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+           <div style="width: 40px; height: 40px; border: 3px solid var(--primary-glow); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+           <p style="margin-top: 1rem; text-[10px] font-bold tracking-widest uppercase opacity-40">Initializing Visual Geometry Nodes...</p>
+        </div>
+
+        <div class="filter-bar shadow-md">
+          <div class="filter-group">
+            <label class="filter-label">Visual Geometry Mode</label>
+            <select id="chartType">
+              <option value="bar">Bar Analytics (Default)</option>
+              <option value="line">Line Trends (Temporal)</option>
+              <option value="pie">Sector Breakdown (Distribution)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Regional Hub Intelligence</label>
+            <select id="branchFilter">
+              <option value="All">All Global Hubs</option>
+              <option value="Chennai-Main">Chennai Main Hub</option>
+              <option value="Bangalore-Central">Bangalore Central Hub</option>
+              <option value="Hyderabad-North">Hyderabad North Hub</option>
+              <option value="Mumbai-North">Mumbai North Hub</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Temporal Window Period</label>
+            <select id="monthFilter">
+              <option value="All">Aggregated Data (Q1)</option>
+              <option value="January">January Index</option>
+              <option value="February">February Index</option>
+              <option value="March">March Index</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-card shadow-2xl mb-12">
+          <p class="kpi-title text-center opacity-40">Interactive Performance Matrix Visualization</p>
+          <div style="height: 550px; position: relative;"><canvas id="dynamicChart"></canvas></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="kpi-card" style="border-top: 5px solid var(--primary);">
+             <p class="kpi-title">Elite Engagement Intensity</p>
+             <div id="popularClass" class="text-5xl font-display font-bold">--</div>
+             <p class="text-[9px] font-bold tracking-[0.3em] mt-3 opacity-40 uppercase">MAXIMUM ATTENDANCE TYPE</p>
+          </div>
+          <div class="kpi-card" style="border-top: 5px solid var(--warning);">
+             <p class="kpi-title">Hub Velocity Surge</p>
+             <div id="peakMonth" class="text-5xl font-display font-bold">--</div>
+             <p class="text-[9px] font-bold tracking-[0.3em] mt-3 opacity-40 uppercase">PEAK TEMPORAL INTERACTION</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/data-engine.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      Components.renderSidebar('analytics');
+      Components.renderTopbar('PERFORMANCE MATRIX');
+      let chartInstance = null;
+      
+      DataEngine.init().then(() => { 
+        document.getElementById('dataLoader').style.display = 'none';
+        renderDynamicAnalytics(); 
+        setupFilters(); 
+      }).catch(err => {
+         document.getElementById('dataLoader').innerHTML = `<p style="color:red">Data Engine Failure: ${err}</p>`;
+      });
+
+      function setupFilters() {
+        ['chartType', 'branchFilter', 'monthFilter'].forEach(id => {
+          document.getElementById(id).addEventListener('change', () => {
+            DataEngine.applyFilters({ branch: document.getElementById('branchFilter').value, month: document.getElementById('monthFilter').value });
+            renderDynamicAnalytics();
+          });
+        });
+      }
+
+      function renderDynamicAnalytics() {
+        const type = document.getElementById('chartType').value;
+        const ctx = document.getElementById('dynamicChart').getContext('2d');
+        const months = ["January", "February", "March", "November", "December"];
+        const classTypes = ["Yoga", "Zumba", "CrossFit"];
+        const colors = { "Yoga": "#3498db", "Zumba": "#e67e22", "CrossFit": "#e74c3c" };
+
+        const datasets = classTypes.map(c => {
+           return {
+             label: c,
+             data: months.map(m => DataEngine.filteredData.filter(d => d.Month === m && d.ClassType === c).reduce((sum, d) => sum + (d.ClassesAttended || 0), 0)),
+             backgroundColor: colors[c], borderColor: colors[c], fill: type === 'line', tension: 0.45, pointRadius: 4, pointHoverRadius: 8
+           };
+        });
+
+        if (chartInstance) chartInstance.destroy();
+        chartInstance = new Chart(ctx, {
+          type: type, data: { labels: months.map(m => m.substring(0,3).toUpperCase()), datasets: datasets },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' } }, x: { grid: { display: false } } }, plugins: { legend: { position: 'top', labels: { color: '#8e9aaf', font: { size: 10, weight: 'bold' } } } } }
+        });
+
+        const classCounts = {}; const monthCounts = {};
+        DataEngine.filteredData.forEach(d => { classCounts[d.ClassType] = (classCounts[d.ClassType] || 0) + (d.ClassesAttended || 0); monthCounts[d.Month] = (monthCounts[d.Month] || 0) + (d.ClassesAttended || 0); });
+        const sortedClasses = Object.entries(classCounts).sort((a,b) => b[1] - a[1]);
+        const sortedMonths = Object.entries(monthCounts).sort((a,b) => b[1] - a[1]);
+        document.getElementById('popularClass').innerText = sortedClasses[0] ? sortedClasses[0][0] : 'N/A';
+        document.getElementById('peakMonth').innerText = sortedMonths[0] ? sortedMonths[0][0] : 'N/A';
+      }
+    });
+  </script>
+</body>
+</html>

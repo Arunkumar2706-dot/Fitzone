@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Audit - FitZone BI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <script src="assets/js/data-store.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="topbar"></header>
+
+      <div class="content-area">
+        <div id="dataLoader" style="position: absolute; top:0; left:0; right:0; bottom:0; background: var(--background); z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+           <div style="width: 40px; height: 40px; border: 3px solid var(--primary-glow); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+           <p style="margin-top: 1rem; text-[10px] font-bold tracking-widest uppercase opacity-40">Compiling Network Audit Trails...</p>
+        </div>
+
+        <div class="report-header mb-12">
+          <h1 class="font-display text-6xl text-foreground mb-3" style="letter-spacing: -0.04em;">MEMBERSHIP AUDIT</h1>
+          <p class="text-[10px] text-muted-foreground font-bold tracking-[0.8em] uppercase opacity-60">GLOBAL LOGISTICS HUB & ASSET STABILITY INDEX</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label">Regional Hub Node</label>
+            <select id="cityFilter">
+              <option value="All">All Cities (Global)</option>
+              <option value="Chennai">Chennai Hub</option>
+              <option value="Bangalore">Bangalore Hub</option>
+              <option value="Hyderabad">Hyderabad Hub</option>
+              <option value="Mumbai">Mumbai Hub</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Tier Access Level</label>
+            <select id="typeFilter">
+              <option value="All">All Tiers (Consolidated)</option>
+              <option value="Premium">Premium Elite Tier</option>
+              <option value="Standard">Standard Tier</option>
+              <option value="Basic">Basic Access Tier</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container shadow-2xl">
+          <table id="reportTable">
+            <thead>
+              <tr>
+                <th>Branch Logistics Node</th>
+                <th>Asset Tier</th>
+                <th>Active Assets</th>
+                <th>Expired Assets</th>
+                <th>Renewal Potential index</th>
+                <th>Turnover Risk Average</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="report-footer mt-16">
+          <div>SECURITY AUTHENTICATION ID: FZ-BI-992-AUDIT-E6</div>
+          <div>Page 1 of 1 · Local Audit Time: <span id="currentDate"></span></div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/data-engine.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      Components.renderSidebar('reports');
+      Components.renderTopbar('MEMBERSHIP AUDIT');
+      document.getElementById('currentDate').innerText = new Date().toLocaleTimeString();
+
+      DataEngine.init().then(() => {
+        document.getElementById('dataLoader').style.display = 'none';
+        renderReport();
+        setupFilters();
+      }).catch(err => {
+         document.getElementById('dataLoader').innerHTML = `<p style="color:red">Data Engine Failure: ${err}</p>`;
+      });
+
+      function setupFilters() {
+        document.getElementById('cityFilter').addEventListener('change', (e) => {
+          DataEngine.applyFilters({ city: e.target.value });
+          renderReport();
+        });
+        document.getElementById('typeFilter').addEventListener('change', (e) => {
+          DataEngine.applyFilters({ membershipType: e.target.value });
+          renderReport();
+        });
+      }
+
+      function renderReport() {
+        const tbody = document.getElementById('auditBody');
+        const grouped = {};
+        DataEngine.filteredData.forEach(d => {
+          const key = `${d.Branch}-${d.MembershipType}`;
+          if (!grouped[key]) {
+            grouped[key] = { branch: d.Branch, type: d.MembershipType, active: 0, expired: 0, renewals: 0, dropouts: 0, total: 0 };
+          }
+          grouped[key].total++;
+          if (d.IsActive) grouped[key].active++; else grouped[key].expired++;
+          if (d.RenewalStatus === 'Renewed') grouped[key].renewals++;
+          grouped[key].dropouts += (d.DropoutCount || 0);
+        });
+
+        const rows = Object.values(grouped).map(g => {
+          const renewalRate = ((g.renewals / g.total) * 100).toFixed(1);
+          const dropoutAvg = (g.dropouts / g.total);
+          let dropoutClass = 'status-low';
+          if (dropoutAvg > 50) dropoutClass = 'status-high';
+          else if (dropoutAvg >= 25) dropoutClass = 'status-medium';
+          
+          return `
+            <tr>
+              <td class="font-bold text-foreground" style="font-size: 1.1rem;">${g.branch}</td>
+              <td class="text-primary font-bold uppercase tracking-wider">${g.type}</td>
+              <td class="text-success font-bold">${g.active}</td>
+              <td class="text-danger font-bold">${g.expired}</td>
+              <td class="font-bold">${renewalRate}% Score</td>
+              <td><span class="${dropoutClass}">${dropoutAvg.toFixed(1)} Deviation</span></td>
+            </tr>
+          `;
+        });
+        
+        tbody.innerHTML = rows.length > 0 ? rows.join('') : '<tr><td colspan="6" style="text-align:center; padding: 3rem; opacity: 0.5;">NO MATCHING RECORDS IN LOGISTICS DATABASE</td></tr>';
+      }
+    });
+  </script>
+</body>
+</html>

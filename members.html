@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Directory - FitZone Executive</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo-area border-b border-border">
+        <div class="flex items-center gap-4">
+          <div class="gradient-brand p-2.5 rounded-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-45deg)"><path d="m9.8 11.2 2.4-2.4"></path><path d="m14 16-2.4-2.4"></path><path d="M5 19a4.24 4.24 0 0 1-6-6l2-2a4.24 4.24 0 0 1 6 6Z"></path><path d="M19 5a4.24 4.24 0 0 1 6 6l-2 2a4.24 4.24 0 0 1-6-6Z"></path></svg>
+          </div>
+          <div>
+            <h1 class="text-3xl text-primary font-bold leading-none" style="font-family: var(--font-display); letter-spacing: -0.02em;">FITZONE</h1>
+            <p class="text-[9px] font-bold tracking-[0.3em] uppercase opacity-40">Main Administration</p>
+          </div>
+        </div>
+      </div>
+      <nav class="flex-col pb-8">
+        <a href="dashboard.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+          Strategic Overview
+        </a>
+        <a href="members.html" class="nav-item active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Member Profiles
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+          Performance Data
+        </a>
+        <a href="reports.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg>
+          Certified Reports
+        </a>
+      </nav>
+      <div class="mt-auto p-4 border-t border-border">
+         <a href="index.html" class="nav-item">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"/></svg>
+           Terminate Session
+         </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 class="text-3xl text-foreground font-bold tracking-tight mb-0.5" style="font-family: var(--font-display);">MEMBER DIRECTORY</h2>
+          <p class="text-[10px] text-muted-foreground font-bold tracking-widest uppercase">Global Database Access · v2.0.4</p>
+        </div>
+        <div class="flex items-center gap-6">
+          <button id="themeToggle" class="theme-toggle"></button>
+          <div class="flex items-center gap-4 border-l border-border pl-6">
+            <div class="w-12 h-12 rounded-xl gradient-brand flex items-center justify-center font-bold text-white shadow-xl">AD</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-area animate-in">
+        <div class="chart-card">
+          <div class="flex justify-between items-center mb-10">
+            <div>
+              <h3 class="text-4xl text-foreground font-bold" style="font-family: var(--font-display); letter-spacing: -0.02em;">MEMBER PROFILES</h3>
+              <p class="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Administrative Search & Management Dashboard</p>
+            </div>
+            <div class="relative w-full max-w-sm">
+              <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" placeholder="Scan Global Database..." class="login-input" style="padding-left: 3.5rem; background: var(--background);">
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Executive Profile</th>
+                  <th>Tier Status</th>
+                  <th>Engagement Logistics</th>
+                  <th>Operations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-4">
+                      <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-bold text-xs">SK</div>
+                      <div>
+                        <div class="font-bold text-foreground">Siddharth Kumar</div>
+                        <div class="text-[10px] text-muted-foreground font-medium uppercase tracking-tight">Chennai HQ · 24 Years</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-success">PREMIUM ELITE</span></td>
+                  <td><div class="font-bold text-foreground">582 Sessions</div><div class="text-[10px] text-muted-foreground uppercase opacity-60">Verified Lifetime</div></td>
+                  <td><button class="btn-primary" style="padding: 0.5rem 1.25rem; width: auto; font-size: 0.75rem;">Analyze ROI</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-4">
+                      <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-bold text-xs">AS</div>
+                      <div>
+                        <div class="font-bold text-foreground">Anjali Sharma</div>
+                        <div class="text-[10px] text-muted-foreground font-medium uppercase tracking-tight">Bangalore Central · 29 Years</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-primary">CORPORATE STANDARD</span></td>
+                  <td><div class="font-bold text-foreground">341 Sessions</div><div class="text-[10px] text-muted-foreground uppercase opacity-60">Verified Lifetime</div></td>
+                  <td><button class="btn-primary" style="padding: 0.5rem 1.25rem; width: auto; font-size: 0.75rem;">Analyze ROI</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

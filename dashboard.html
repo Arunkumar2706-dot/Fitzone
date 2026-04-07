@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategic Dashboard - FitZone BI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <!-- Core Libraries First -->
+  <!-- Core Libraries & Global Data -->
+  <script src="assets/js/data-store.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="topbar"></header>
+
+      <div class="content-area">
+        <!-- Loader Overlay (DataEngine will hide this after loading) -->
+        <div id="dataLoader" style="position: absolute; top:0; left:0; right:0; bottom:0; background: var(--background); z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+           <div style="width: 40px; height: 40px; border: 3px solid var(--primary-glow); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+           <p style="margin-top: 1rem; text-[10px] font-bold tracking-widest uppercase opacity-40">Synchronizing Global Hub Data...</p>
+        </div>
+
+        <div class="kpi-container">
+          <div class="kpi-card">
+            <p class="kpi-title">Total Active Assets</p>
+            <div id="activeMembers" class="kpi-value text-primary">--</div>
+            <p style="font-size: 0.65rem; color: var(--success); font-weight: 700; margin-top: 0.5rem;">+12.4% vs LTM</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-title">Global Renewal Efficiency</p>
+            <div id="renewalRate" class="kpi-value">--%</div>
+            <p style="font-size: 0.65rem; color: var(--muted-foreground); font-weight: 700; margin-top: 0.5rem;">Target: 85.0%</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-title">Monthly Revenue Pipeline</p>
+            <div id="monthlyRevenue" class="kpi-value">₹--</div>
+            <p style="font-size: 0.65rem; color: var(--success); font-weight: 700; margin-top: 0.5rem;">Optimized</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-title">Projected Network Churn</p>
+            <div id="dropoutRate" class="kpi-value text-danger">--%</div>
+            <p style="font-size: 0.65rem; color: var(--danger); font-weight: 700; margin-top: 0.5rem;">Alert Threshold</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label">Regional Analytics Node</label>
+            <select id="branchFilter">
+              <option value="All">All Active Hubs</option>
+              <option value="Chennai-Main">Chennai Main Hub</option>
+              <option value="Bangalore-Central">Bangalore Central Hub</option>
+              <option value="Hyderabad-North">Hyderabad North Hub</option>
+              <option value="Mumbai-North">Mumbai North Hub</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Temporal Window</label>
+            <select id="monthFilter">
+              <option value="All">Full Period Index</option>
+              <option value="January">January Period</option>
+              <option value="February">February Period</option>
+              <option value="March">March Period</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="kpi-card">
+            <p class="kpi-title">Density Distribution (Hub Logistics)</p>
+            <div style="height: 380px; position: relative;"><canvas id="branchBarChart"></canvas></div>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-title">Strategic Enrollment Velocity</p>
+            <div style="height: 380px; position: relative;"><canvas id="enrollmentLineChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 2.5rem;">
+          <div class="kpi-card">
+            <p class="kpi-title">Tier Subscription Matrix</p>
+            <div style="height: 380px; position: relative;"><canvas id="membershipPieChart"></canvas></div>
+          </div>
+          <div class="kpi-card" style="display: flex; flex-direction: column;">
+            <p class="kpi-title">Performance Index: Elite Staffing Audit</p>
+            <div class="table-container" style="flex: 1; overflow-y: auto;">
+              <table id="trainerTable">
+                <thead>
+                  <tr>
+                    <th>Staff Identity</th>
+                    <th>Engagement Score</th>
+                    <th>Asset Load</th>
+                    <th>Audit Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Engines & Logic Last -->
+  <script src="assets/js/data-engine.js"></script>
+  <script src="assets/js/dashboard-logic.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      Components.renderSidebar('dashboard');
+      Components.renderTopbar('STRATEGIC DASHBOARD');
+      
+      // Safety hiding of loader if data engine takes too long
+      setTimeout(() => {
+        const loader = document.getElementById('dataLoader');
+        if(loader) loader.style.display = 'none';
+      }, 3000);
+    });
+
+    document.addEventListener('dataUpdate', () => {
+      document.getElementById('dataLoader').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
